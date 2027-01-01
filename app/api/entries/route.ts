@@ -6,10 +6,23 @@ export async function GET() {
     try {
         await connectDB();
 
-        const entries = await Event.find().sort({ createdAt: -1 });
+        const rawEntries = await Entry.collection.find({}).toArray();
 
-        return NextResponse.json({message: "Entries fetches successfully", entries}, {status: 200})
+        console.log("Database:", Entry.db.name);
+        console.log("Collection:", Entry.collection.name);
+        console.log("Raw documents:", rawEntries.length);
+        console.log("First document:", rawEntries[0]);
+
+        const entries = await Entry.find().sort({ createdAt: -1 });
+
+        return NextResponse.json({
+            rawCount: rawEntries.length,
+            mongooseCount: entries.length,
+            entries
+        });
+
     } catch (error) {
-        return NextResponse.json({message: "Entries fetching failed", error: error}, {status: 500})
+        console.error(error);
+        return NextResponse.json({ error }, { status: 500 });
     }
 }

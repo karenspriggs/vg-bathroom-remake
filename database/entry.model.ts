@@ -10,7 +10,7 @@ export interface IEntry extends Document {
     releaseDate: string,
     imageUrl: string,
     sourceUrl: string,
-    otherResources: string[],
+    otherResources: string,
     privacyValue: string,
     immersiveValue: string,
     ludicValue: string,
@@ -68,7 +68,7 @@ const EntrySchema = new Schema<IEntry>(
             trim: true,
         },
         otherResources: {
-            type: [String],
+            type: String,
             trim: true,
         },
         privacyValue: {
@@ -136,6 +136,6 @@ function normalizeDate(dateString: string): string {
     return date.toISOString().split('T')[0]; // Return YYYY-MM-DD format
 }
 
-const Entry = models.Entry || model<IEntry>('Entry', EntrySchema);
+const Entry = models.Entry || model<IEntry>('Entry', EntrySchema, "BathroomEntries");
 
 export default Entry;
